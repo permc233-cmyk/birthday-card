@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Tonu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 400px;
+    margin: 25px auto;
+    padding: 28px 20px;
+    background: #101010;
+    border: 1px solid #444;
+    border-radius: 20px;
+}
+
+h1, h2, button {
+    font-family: "Creepster", fantasy;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 42px;
+    text-shadow: 0 0 12px #ffffff55;
+}
+
+h2 { color: #ddd; }
+
+p { line-height: 1.7; }
+
+.cake {
+    font-size: 60px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-8px); }
+}
+
+button {
+    background: white;
+    color: black;
+    border: 0;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 20px;
+    border-top: 1px solid #444;
+    padding-top: 12px;
+}
+
+#message:not([hidden]) {
+    animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.snow {
+    position: absolute;
+    top: -15px;
+    background: white;
+    border-radius: 50%;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(25px, 27vh);
+    }
+    50% {
+        transform: translate(-15px, 55vh);
+    }
+    75% {
+        transform: translate(20px, 82vh);
+    }
+    100% {
+        transform: translate(0, 110vh);
+    }
+}
+
+.star {
+    position: absolute;
+    color: white;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.15; }
+    to { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow, .star, .cake, #message {
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky" aria-hidden="true"></div>
+
+<main class="card">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday!</h1>
+    <h2>Dear Tonu</h2>
+
+    <p>Wishing you a beautiful and joyful birthday! ✨</p>
+
+    <button onclick="surprise()" id="gift">
+        🎁 Open Surprise
+    </button>
+
+    <div id="message" hidden>
+        <h2>Happy Birthday!</h2>
+
+        <p>
+        As a classmate and like an elder brother,
+        I wish you a very Happy Birthday.
+        I also wish that you lead a beautiful
+        and successful life and enjoy every moment.
+        </p>
+
+        <p>
+        Always have faith in yourself.
+        Take care of yourself and your loved ones.
+        Stay happy and well in life. 🌸
+        </p>
+
+        <b>From メ 𝑬𝒘!𝒓_𝑴𝒖𝒏𝒕𝒂𝒔𝒊𝒓!!</b>
+    </div>
+</main>
+
+<script>
+const sky = document.getElementById("sky");
+
+// Realistic snowfall
+for (let i = 0; i < 100; i++) {
+    const snow = document.createElement("span");
+    const size = 1 + Math.random() * 4;
+    const duration = 6 + Math.random() * 12;
+
+    snow.className = "snow";
+    snow.style.width = size + "px";
+    snow.style.height = size + "px";
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.opacity = 0.3 + Math.random() * 0.7;
+    snow.style.animationDuration = duration + "s";
+    snow.style.animationDelay =
+        -Math.random() * duration + "s";
+
+    sky.appendChild(snow);
+}
+
+// Little twinkling stars
+for (let i = 0; i < 30; i++) {
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = "✦";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = 5 + Math.random() * 8 + "px";
+    star.style.animationDelay = -Math.random() * 3 + "s";
+
+    sky.appendChild(star);
+}
+
+function surprise() {
+    document.getElementById("message").hidden = false;
+    document.getElementById("gift").hidden = true;
+}
+</script>
+
+</body>
+</html>
